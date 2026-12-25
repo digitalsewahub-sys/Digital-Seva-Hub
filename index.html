@@ -4,242 +4,50 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Digital Seva Hub</title>
+<title>ESEWA CONNECT</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f2f5fa;color:#172554}
-header{background:linear-gradient(120deg,#063b91,#0879d1);color:white;padding:28px 15px;text-align:center}
-header h1{margin:0;font-size:28px}
-nav{background:white;padding:15px;text-align:center}
-nav a{color:#0754a6;text-decoration:none;margin:10px;font-weight:bold}
-.hero{text-align:center;padding:25px 12px}
-.search{width:90%;max-width:500px;padding:13px;border:1px solid #ccc;border-radius:10px;font-size:16px}
-.container{padding:15px;max-width:1100px;margin:auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px}
-.card{background:white;padding:18px 10px;border-radius:13px;text-align:center;box-shadow:0 3px 12px #dce3ee}
-.emoji{font-size:35px}
-.card h3{font-size:16px;min-height:38px}
-button{background:#0865bd;color:white;border:0;padding:11px 15px;border-radius:8px;font-weight:bold;cursor:pointer}
-.section{text-align:center;margin:25px 0}
-footer{background:#073b83;color:white;text-align:center;padding:22px;margin-top:30px}
+header{background:#073b78;color:white;padding:25px 16px;text-align:center}
+header h1{margin:0;font-size:27px}
+header p{margin:8px 0 0}
+.container{max-width:850px;margin:25px auto;padding:15px}
+.service{background:white;border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 3px 12px #00000012}
+.service h2{margin:0 0 8px;font-size:19px}
+.price{color:#087443;font-weight:bold;font-size:20px}
+button{background:#0755a5;color:white;border:0;padding:12px 20px;border-radius:8px;font-size:15px;cursor:pointer}
+button:hover{background:#063b78}
+footer{text-align:center;padding:20px;color:#64748b}
 </style>
 </head>
 <body>
 <header>
-<h1>Digital Seva Hub</h1>
-<p>सर्व ऑनलाइन सेवा एकाच ठिकाणी</p>
-<p>आपली सेवा • आपला विश्वास</p>
+<h1>ESEWA CONNECT</h1>
+<p>आपली डिजिटल सेवा, आपल्या गावात</p>
 </header>
-
-<nav>
-<a href="#">Home</a>
-<a href="#services">Services</a>
-<a href="#contact">Contact</a>
-</nav>
-
-<div class="hero">
-<h2>आपले स्वागत आहे!</h2>
-<p>तुम्हाला कोणती ऑनलाइन सेवा पाहिजे?</p>
-<input class="search" id="search" placeholder="सेवा शोधा..." oninput="filterServices()">
+<div class="container">
+<div class="service">
+<h2>🌾 Farmer ID Card</h2>
+<p>Farmer ID Card साठी अर्ज करा.</p>
+<div class="price">सेवा शुल्क: ₹20</div>
+<button onclick="apply('Farmer ID Card')">Apply Now</button>
 </div>
-
-<div class="container" id="services">
-<h2 class="section">आमच्या ऑनलाइन सेवा</h2>
-<div class="grid" id="serviceList"></div>
+<div class="service">
+<h2>🪪 Aadhaar Card</h2>
+<p>आधार कार्ड संबंधित सेवा – Manual Process.</p>
+<button onclick="apply('Aadhaar Card')">Apply Now</button>
 </div>
-
-<div class="container" id="contact">
-<h2 class="section">संपर्क करा</h2>
-<div class="card">
-<h3>Digital Seva Hub</h3>
-<p>ऑर्डर किंवा माहितीसाठी WhatsApp करा.</p>
-<button onclick="contactUs()">WhatsApp संपर्क</button>
+<div class="service">
+<h2>📄 PAN Card</h2>
+<p>पॅन कार्ड संबंधित सेवा – Manual Process.</p>
+<button onclick="apply('PAN Card')">Apply Now</button>
 </div>
 </div>
-
-<footer>
-<p>© 2026 Digital Seva Hub</p>
-<p>All Rights Reserved</p>
-</footer>
-
+<footer>© 2026 ESEWA CONNECT</footer>
 <script>
-const OWNER_NUMBER = "91XXXXXXXXXX";
-
-const services = [
-["🪪","PAN Card"],
-["📥","PAN Card Download"],
-["🆔","Aadhaar Download"],
-["💳","Aadhaar PVC Card"],
-["🏥","ABHA Card"],
-["📄","उत्पन्न दाखला"],
-["📜","जात प्रमाणपत्र"],
-["📑","नॉन क्रिमिलेयर"],
-["🏠","रहिवासी दाखला"],
-["📃","अधिवास प्रमाणपत्र"],
-["🗳️","मतदान कार्ड"],
-["🍚","रेशन कार्ड सेवा"],
-["👷","ई-श्रम कार्ड"],
-["🏥","आयुष्मान कार्ड"],
-["🌾","PM Kisan योजना"],
-["🎓","शिष्यवृत्ती अर्ज"],
-["📚","MahaDBT अर्ज"],
-["📝","ऑनलाइन फॉर्म"],
-["📷","फोटो व प्रिंटिंग"],
-["📋","इतर सरकारी सेवा"]
-];
-
-function showServices(items){
-const list=document.getElementById("serviceList");
-list.innerHTML="";
-items.forEach(item=>{
-const card=document.createElement("div");
-card.className="card";
-const emoji=document.createElement("div");
-emoji.className="emoji";
-emoji.textContent=item[0];
-const title=document.createElement("h3");
-title.textContent=item[1];
-const btn=document.createElement("button");
-btn.textContent="ऑर्डर करा";
-btn.onclick=()=>order(item[1]);
-card.append(emoji,title,btn);
-list.appendChild(card);
-});
+function apply(service){
+alert(service+" साठी अर्ज प्रक्रिया लवकरच सुरू होईल.");
 }
-
-function order(service){
-openWhatsApp("नमस्कार, मला "+service+" ही सेवा पाहिजे. कृपया संपर्क करा.");
-}
-function contactUs(){
-openWhatsApp("नमस्कार Digital Seva Hub, मला माहिती पाहिजे.");
-}
-function openWhatsApp(message){
-if(OWNER_NUMBER==="91XXXXXXXXXX"){
-alert("आधी कोडमध्ये तुमचा WhatsApp नंबर टाका.");
-return;
-}
-window.open("https://wa.me/"+OWNER_NUMBER+"?text="+encodeURIComponent(message),"_blank");
-}
-function filterServices(){
-const q=document.getElementById("search").value.toLowerCase();
-showServices(services.filter(s=>s[1].toLowerCase().includes(q)));
-}
-showServices(services);
-</script>
-  <div id="admin-panel" style="padding:20px; margin:20px; border:1px solid #ddd; border-radius:10px;">
-  <h2>ESEWA CONNECT – Admin Login</h2>
-
-  <input id="admin-email" type="email" placeholder="Admin Gmail"
-    style="padding:12px; width:90%; margin:5px;">
-
-  <input id="admin-password" type="password" placeholder="Password"
-    style="padding:12px; width:90%; margin:5px;">
-
-  <button id="login-btn" style="padding:12px 20px; margin:5px;">
-    Login
-  </button>
-
-  <button id="logout-btn" style="padding:12px 20px; display:none;">
-    Logout
-  </button>
-
-  <p id="admin-message"></p>
-  <div id="orders-list"></div>
-</div>
-
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/13.2.0/firebase-app.js";
-import {
-  getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut
-} from "https://www.gstatic.com/firebasejs/13.2.0/firebase-auth.js";
-import {
-  getFirestore, collection, getDocs
-} from "https://www.gstatic.com/firebasejs/13.2.0/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyBfe87zNuAWJFIl9oVLsKxSgMO7XHttVSI",
-  authDomain: "digital-sewa-hub.firebaseapp.com",
-  projectId: "digital-sewa-hub",
-  storageBucket: "digital-sewa-hub.firebasestorage.app",
-  messagingSenderId: "471231063245",
-  appId: "1:471231063245:web:3836ed2be0347abcb0b584"
-};
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-
-const ADMIN_UID = "ings5Dm4s6NB8tleqQAaFhJiIVF2";
-
-const message = document.getElementById("admin-message");
-const ordersList = document.getElementById("orders-list");
-
-document.getElementById("login-btn").onclick = async () => {
-  const email = document.getElementById("admin-email").value.trim();
-  const password = document.getElementById("admin-password").value;
-
-  try {
-    await signInWithEmailAndPassword(auth, email, password);
-  } catch (error) {
-    message.textContent = "Login अयशस्वी: " + error.message;
-  }
-};
-
-document.getElementById("logout-btn").onclick = () => signOut(auth);
-
-onAuthStateChanged(auth, async (user) => {
-  if (!user) {
-    message.textContent = "Admin Login करा.";
-    ordersList.innerHTML = "";
-    document.getElementById("login-btn").style.display = "inline-block";
-    document.getElementById("logout-btn").style.display = "none";
-    return;
-  }
-
-  if (user.uid !== ADMIN_UID) {
-    message.textContent = "तुम्हाला Admin परवानगी नाही.";
-    await signOut(auth);
-    return;
-  }
-
-  document.getElementById("login-btn").style.display = "none";
-  document.getElementById("logout-btn").style.display = "inline-block";
-  message.textContent = "Admin Login यशस्वी!";
-
-  try {
-    const snapshot = await getDocs(collection(db, "orders"));
-    ordersList.innerHTML = "";
-
-    if (snapshot.empty) {
-      ordersList.textContent = "अजून ऑर्डर आलेल्या नाहीत.";
-      return;
-    }
-
-    snapshot.forEach((doc) => {
-      const data = doc.data();
-
-const item = document.createElement("div");
-item.style.cssText = "background:white;border:1px solid #ddd;border-radius:12px;padding:18px;margin:12px 0;color:#222;";
-
-const name = document.createElement("h3");
-name.textContent = "ग्राहक: " + (data.customerName || "नाव उपलब्ध नाही");
-
-const status = document.createElement("p");
-status.textContent = "स्थिती: " + (data.status || "Pending");
-
-const service = document.createElement("p");
-service.textContent = "सेवा: " + (data.service || "माहिती उपलब्ध नाही");
-
-const mobile = document.createElement("p");
-mobile.textContent = "मोबाईल: " + (data.mobile || "माहिती उपलब्ध नाही");
-
-item.append(name, service, mobile, status);
-ordersList.appendChild(item);
-    });
-  } catch (error) {
-    message.textContent = "ऑर्डर लोड झाल्या नाहीत: " + error.message;
-  }
-});
 </script>
 </body>
 </html>
