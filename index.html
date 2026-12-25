@@ -7,17 +7,18 @@
 <title>ESEWA CONNECT</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f2f5fa;color:#172554}
-header{background:#073b78;color:white;padding:25px 16px;text-align:center}
-header h1{margin:0;font-size:27px}
-header p{margin:8px 0 0}
-.container{max-width:850px;margin:25px auto;padding:15px}
-.service{background:white;border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 3px 12px #00000012}
-.service h2{margin:0 0 8px;font-size:19px}
-.price{color:#087443;font-weight:bold;font-size:20px}
-button{background:#0755a5;color:white;border:0;padding:12px 20px;border-radius:8px;font-size:15px;cursor:pointer}
-button:hover{background:#063b78}
-footer{text-align:center;padding:20px;color:#64748b}
+body{margin:0;background:#f1f5f9;font-family:Arial,sans-serif;color:#17324d}
+header{background:#073b78;color:white;text-align:center;padding:24px}
+header h1{margin:0}
+main{max-width:750px;margin:22px auto;padding:14px}
+.card{background:white;padding:20px;border-radius:13px;margin-bottom:18px;box-shadow:0 3px 12px #0001}
+h2{font-size:20px}
+input{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #ccd5e0;border-radius:7px}
+button{background:#0755a5;color:white;border:0;padding:12px 18px;border-radius:7px;cursor:pointer;margin:5px}
+.remove{background:#b42318}
+#preview{background:white;padding:15px;border:2px solid #17324d;margin-top:15px}
+.land{border:1px solid #aaa;padding:10px;margin:10px 0;border-radius:8px}
+@media print{header,main,.noprint{display:none!important}#preview{display:block!important}}
 </style>
 </head>
 <body>
@@ -25,28 +26,87 @@ footer{text-align:center;padding:20px;color:#64748b}
 <h1>ESEWA CONNECT</h1>
 <p>आपली डिजिटल सेवा, आपल्या गावात</p>
 </header>
-<div class="container">
-<div class="service">
-<h2>🌾 Farmer ID Card</h2>
-<p>Farmer ID Card साठी अर्ज करा.</p>
-<div class="price">सेवा शुल्क: ₹20</div>
-<button onclick="apply('Farmer ID Card')">Apply Now</button>
+<main>
+<div class="card">
+<h2>🌾 Farmer ID Card अर्ज</h2>
+<p>सेवा शुल्क: ₹20</p>
+<label>शेतकऱ्याचे पूर्ण नाव</label>
+<input id="name" placeholder="पूर्ण नाव">
+<label>मोबाईल नंबर</label>
+<input id="mobile" type="tel" placeholder="मोबाईल नंबर">
+<div id="lands">
+<div class="land">
+<h3>जमीन 1</h3>
+<label>गावाचे नाव</label>
+<input class="village" placeholder="गाव">
+<label>तालुका</label>
+<input class="taluka" placeholder="तालुका">
+<label>जिल्हा</label>
+<input class="district" placeholder="जिल्हा">
+<label>गट नंबर / सर्व्हे नंबर</label>
+<input class="survey" placeholder="गट नंबर">
+<label>क्षेत्रफळ</label>
+<input class="area" placeholder="क्षेत्रफळ">
 </div>
-<div class="service">
+</div>
+<button class="noprint" onclick="addLand()">+ आणखी जमीन जोडा</button>
+<button class="noprint" onclick="makeCard()">कार्ड Preview तयार करा</button>
+<div id="preview" hidden>
+<h2 style="text-align:center">FARMER INFORMATION CARD</h2>
+<hr>
+<p><b>नाव:</b> <span id="pname"></span></p>
+<p><b>मोबाईल:</b> <span id="pmobile"></span></p>
+<div id="pland"></div>
+<p style="text-align:center">ESEWA CONNECT</p>
+</div>
+<div class="noprint">
+<button onclick="window.print()">PDF / Print</button>
+<button onclick="downloadJPG()">JPEG डाउनलोड</button>
+</div>
+</div>
+<div class="card">
 <h2>🪪 Aadhaar Card</h2>
-<p>आधार कार्ड संबंधित सेवा – Manual Process.</p>
-<button onclick="apply('Aadhaar Card')">Apply Now</button>
+<p>Manual अर्ज प्रक्रिया</p>
+<button onclick="alert('Aadhaar सेवा लवकरच सुरू होईल.')">Apply Now</button>
 </div>
-<div class="service">
+<div class="card">
 <h2>📄 PAN Card</h2>
-<p>पॅन कार्ड संबंधित सेवा – Manual Process.</p>
-<button onclick="apply('PAN Card')">Apply Now</button>
+<p>Manual अर्ज प्रक्रिया</p>
+<button onclick="alert('PAN सेवा लवकरच सुरू होईल.')">Apply Now</button>
 </div>
-</div>
-<footer>© 2026 ESEWA CONNECT</footer>
+</main>
 <script>
-function apply(service){
-alert(service+" साठी अर्ज प्रक्रिया लवकरच सुरू होईल.");
+function addLand(){
+let n=document.querySelectorAll('.land').length+1;
+let d=document.createElement('div');
+d.className='land';
+d.innerHTML='<h3>जमीन '+n+'</h3><label>गाव</label><input class="village" placeholder="गाव"><label>तालुका</label><input class="taluka" placeholder="तालुका"><label>जिल्हा</label><input class="district" placeholder="जिल्हा"><label>गट नंबर / सर्व्हे नंबर</label><input class="survey" placeholder="गट नंबर"><label>क्षेत्रफळ</label><input class="area" placeholder="क्षेत्रफळ"><button class="remove" onclick="this.parentElement.remove()">जमीन काढा</button>';
+document.getElementById('lands').appendChild(d);
+}
+function makeCard(){
+let name=document.getElementById('name').value.trim();
+let mobile=document.getElementById('mobile').value.trim();
+if(!name||!mobile){alert('नाव आणि मोबाईल नंबर भरा');return;}
+document.getElementById('pname').textContent=name;
+document.getElementById('pmobile').textContent=mobile;
+let html='';
+document.querySelectorAll('.land').forEach((x,i)=>{
+let v=x.querySelector('.village').value;
+let t=x.querySelector('.taluka').value;
+let d=x.querySelector('.district').value;
+let s=x.querySelector('.survey').value;
+let a=x.querySelector('.area').value;
+html+='<p><b>जमीन '+(i+1)+'</b><br>गाव: '+safe(v)+'<br>तालुका: '+safe(t)+'<br>जिल्हा: '+safe(d)+'<br>गट नंबर: '+safe(s)+'<br>क्षेत्रफळ: '+safe(a)+'</p>';
+});
+document.getElementById('pland').innerHTML=html;
+document.getElementById('preview').hidden=false;
+}
+function safe(s){
+return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function downloadJPG(){
+if(document.getElementById('preview').hidden){alert('आधी Preview तयार करा');return;}
+alert('JPEG डाउनलोड सुविधा पुढील टप्प्यात जोडू.');
 }
 </script>
 </body>
